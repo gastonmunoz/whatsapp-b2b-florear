@@ -4,8 +4,8 @@ import type { Metadata } from 'next';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'ManejAR — Bot WhatsApp para escuelas de manejo AMBA',
-  description: 'Cotiza paquetes, agenda clases, cobra sena por MercadoPago y recuerda el examen practico. Bot WhatsApp B2B para escuelas de manejo en AMBA.',
+  title: 'FloreAR — Bot WhatsApp para florerias AMBA',
+  description: 'Toma pedidos, cobra sena por MercadoPago, coordina entrega y te avisa los cumples de tus clientes recurrentes. Bot WhatsApp B2B para florerias en AMBA.',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

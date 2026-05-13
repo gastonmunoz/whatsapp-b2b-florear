@@ -4,11 +4,11 @@ import TestBotWidget from '@/components/TestBotWidget';
 const nav = [
   { href: '/demo', label: 'Dashboard' },
   { href: '/demo/conversaciones', label: 'Conversaciones' },
-  { href: '/demo/cotizaciones', label: 'Paquetes vendidos' },
-  { href: '/demo/agenda', label: 'Agenda de clases' },
-  { href: '/demo/alumnos', label: 'Alumnos' },
-  { href: '/demo/examenes', label: 'Examenes' },
-  { href: '/demo/configuracion', label: 'Configuracion' },
+  { href: '/demo/cotizaciones', label: 'Pedidos' },
+  { href: '/demo/agenda', label: 'Entregas' },
+  { href: '/demo/alumnos', label: 'Clientes' },
+  { href: '/demo/examenes', label: 'Fechas guardadas' },
+  { href: '/demo/configuracion', label: 'Catalogo' },
   { href: '/demo/metricas', label: 'Metricas' },
 ];
 
@@ -18,11 +18,11 @@ export default function DemoLayout({ children }: { children: React.ReactNode }) 
       <aside className="w-64 bg-brand-800 text-brand-100 flex flex-col border-r border-brand-700">
         <div className="p-5 border-b border-brand-700">
           <Link href="/" className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-md bg-accent-600 flex items-center justify-center text-white font-black">M</div>
-            <span className="font-black text-white tracking-wide">ManejAR</span>
+            <div className="w-8 h-8 rounded-md bg-accent-600 flex items-center justify-center text-white font-black">F</div>
+            <span className="font-black text-white tracking-wide">FloreAR</span>
           </Link>
-          <div className="mt-3 text-xs text-brand-200 font-semibold">Escuela Via Libre</div>
-          <div className="text-[10px] text-brand-400">Moron, GBA Oeste · Demo</div>
+          <div className="mt-3 text-xs text-brand-200 font-semibold">Floreria La Camelia</div>
+          <div className="text-[10px] text-brand-400">Palermo Soho, CABA · Demo</div>
         </div>
         <nav className="flex-1 p-3 space-y-1">
           {nav.map(n => (

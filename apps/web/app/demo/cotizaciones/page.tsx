@@ -9,21 +9,21 @@ const ESTADO_STYLES: Record<string, string> = {
   perdida: 'bg-danger-500 text-white',
 };
 
-export default async function Cotizaciones() {
+export default async function Pedidos() {
   let data: any = { quotes: [] };
   try { data = await api('/admin-api/quotes'); } catch {}
   const quotes = data.quotes || [];
 
   return (
     <div>
-      <h1 className="text-3xl font-black text-white mb-6">Paquetes vendidos</h1>
+      <h1 className="text-3xl font-black text-white mb-6">Pedidos</h1>
       <div className="bg-brand-800 rounded-2xl border border-brand-600 overflow-hidden">
         <table className="w-full text-sm">
           <thead className="bg-brand-900 text-brand-300">
             <tr>
-              <th className="text-left px-4 py-3 uppercase text-xs">Alumno</th>
-              <th className="text-left px-4 py-3 uppercase text-xs">Paquete</th>
-              <th className="text-left px-4 py-3 uppercase text-xs">Vehiculo</th>
+              <th className="text-left px-4 py-3 uppercase text-xs">Cliente</th>
+              <th className="text-left px-4 py-3 uppercase text-xs">Producto</th>
+              <th className="text-left px-4 py-3 uppercase text-xs">Tipo</th>
               <th className="text-left px-4 py-3 uppercase text-xs">Precio ARS</th>
               <th className="text-left px-4 py-3 uppercase text-xs">Estado</th>
               <th className="text-left px-4 py-3 uppercase text-xs">Fecha</th>
@@ -47,12 +47,12 @@ export default async function Cotizaciones() {
               </tr>
             ))}
             {!quotes.length && (
-              <tr><td colSpan={6} className="px-4 py-8 text-brand-400 text-center">Sin paquetes vendidos aun. Usa el bot para generar uno.</td></tr>
+              <tr><td colSpan={6} className="px-4 py-8 text-brand-400 text-center">Sin pedidos aun. Usa el bot para generar uno.</td></tr>
             )}
           </tbody>
         </table>
       </div>
-      <p className="text-xs text-brand-500 mt-3">Reserva con 30% via MercadoPago. En V2 se integra el webhook de MP para confirmar pago automatico.</p>
+      <p className="text-xs text-brand-500 mt-3">Reserva con 50% via MercadoPago. En V2 se integra el webhook de MP para confirmar pago automatico.</p>
     </div>
   );
 }

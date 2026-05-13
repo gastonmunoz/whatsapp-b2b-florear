@@ -48,35 +48,38 @@ export async function processMessage(input: ProcessInput): Promise<ProcessResult
     convo.messages.push({ role: 'user', text: `[imagen adjunta] ${message}`, intent, ts: new Date().toISOString() });
     convo.lastIntent = intent;
     const vision = await analyzeReference(imageUrl);
-    botResponse = `Vi tu ${vision.documentGuess === 'comprobante_pago' ? 'comprobante' : 'imagen'} ✅ ${vision.notes}. En breve te confirmamos la clase agendada.`;
+    botResponse = `Vi tu ${vision.documentGuess === 'comprobante_pago' ? 'comprobante' : 'imagen'} ✨ ${vision.notes}. En breve te confirmamos la entrega.`;
   } else {
     intent = classifyIntentHeuristic(message);
     convo.messages.push({ role: 'user', text: message, intent, ts: new Date().toISOString() });
     convo.lastIntent = intent;
 
-    if (intent === 'quote_request') {
+    if (intent === 'product_quote' || intent === 'place_order') {
       const t = message.toLowerCase();
-      let paquete = DEMO_TENANT.paquetes.find(p => p.id === 'p-auto-10');
-      if (t.includes('moto')) paquete = DEMO_TENANT.paquetes.find(p => p.id === 'p-moto-10');
-      else if (t.includes('automatico') || t.includes('automatica')) paquete = DEMO_TENANT.paquetes.find(p => p.id === 'p-auto-aut-10');
-      else if (t.includes('5 clase') || t.includes('cinco clase') || t.includes('inicial')) paquete = DEMO_TENANT.paquetes.find(p => p.id === 'p-auto-5');
-      else if (t.includes('20 clase') || t.includes('completo')) paquete = DEMO_TENANT.paquetes.find(p => p.id === 'p-auto-20');
+      let producto = DEMO_TENANT.productos.find(p => p.id === 'ramo-rosas-12');
+      if (t.includes('peonia')) producto = DEMO_TENANT.productos.find(p => p.id === 'bouquet-peonias');
+      else if (t.includes('orquidea')) producto = DEMO_TENANT.productos.find(p => p.id === 'orquidea-phalaen');
+      else if (t.includes('suculenta') || t.includes('planta')) producto = DEMO_TENANT.productos.find(p => p.id === 'planta-suculenta');
+      else if (t.includes('arreglo') || t.includes('florero')) producto = DEMO_TENANT.productos.find(p => p.id === 'arreglo-florero');
+      else if (t.includes('caja') || t.includes('bombon') || t.includes('sorpresa')) producto = DEMO_TENANT.productos.find(p => p.id === 'box-rosas-bombones');
+      else if (t.includes('corona') || t.includes('funebre') || t.includes('velatorio')) producto = DEMO_TENANT.productos.find(p => p.id === 'corona-funebre');
+      else if (t.includes('estacion') || t.includes('mix') || t.includes('variad')) producto = DEMO_TENANT.productos.find(p => p.id === 'ramo-estacion');
 
-      if (paquete) {
+      if (producto) {
         generatedQuote = {
           id: `q-${Date.now()}`,
           clientPhone: phone,
-          paqueteId: paquete.id,
-          paqueteNombre: paquete.nombre,
-          vehiculo: paquete.vehiculo,
-          precio: paquete.precio,
+          paqueteId: producto.id,
+          paqueteNombre: producto.nombre,
+          vehiculo: producto.tipo,
+          precio: producto.precio,
           estado: 'pendiente',
           createdAt: new Date().toISOString(),
         };
         store.quotes.push(generatedQuote);
         convo.quotes.push(generatedQuote);
         store.metrics.quotesToday++;
-        store.metrics.topPackages.set(paquete.nombre, (store.metrics.topPackages.get(paquete.nombre) || 0) + 1);
+        store.metrics.topPackages.set(producto.nombre, (store.metrics.topPackages.get(producto.nombre) || 0) + 1);
       }
     }
 

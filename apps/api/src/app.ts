@@ -26,9 +26,9 @@ export function createApp() {
     const uptimeSec = Math.floor((Date.now() - new Date(store.startedAt).getTime()) / 1000);
     res.json({
       ok: true,
-      product: 'ManejAR',
-      slug: 'manejar-bot',
-      vertical: 'Escuelas de manejo AMBA',
+      product: 'FloreAR',
+      slug: 'florear',
+      vertical: 'Florerias AMBA',
       version: '0.1.0',
       uptime_seconds: uptimeSec,
       demo_business: DEMO_TENANT.nombre,
@@ -83,11 +83,11 @@ export function createApp() {
       quote: result.quote || null,
       business_state: {
         active_conversations: Array.from(store.conversations.values()).filter(c => c.status === 'active').length,
-        quotes_today: store.metrics.quotesToday,
-        lessons_booked: store.metrics.lessonsBooked,
+        orders_today: store.metrics.quotesToday,
+        deliveries_scheduled: store.metrics.lessonsBooked,
         senas_cobradas: store.metrics.senasCobradas,
-        students_total: store.students.length,
-        upcoming_exams: store.examSlots.length,
+        clientes_recurrentes: store.students.length,
+        upcoming_dates: store.examSlots.length,
       },
       latency_ms: result.latencyMs,
     });

@@ -16,17 +16,17 @@ export default async function Dashboard() {
     <div>
       <header className="mb-8">
         <h1 className="text-3xl font-black text-white">Dashboard</h1>
-        <p className="text-brand-400 mt-1 text-sm">Escuela Via Libre · {new Date().toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
+        <p className="text-brand-400 mt-1 text-sm">Floreria La Camelia · {new Date().toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
       </header>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-        <Kpi label="Consultas hoy" value={k.quotes_today ?? 0} />
-        <Kpi label="Clases agendadas" value={k.lessons_booked ?? 0} accent />
-        <Kpi label="Alumnos activos" value={k.students_total ?? 0} accent />
+        <Kpi label="Pedidos hoy" value={k.quotes_today ?? 0} />
+        <Kpi label="Entregas confirmadas" value={k.lessons_booked ?? 0} accent />
+        <Kpi label="Clientes recurrentes" value={k.students_total ?? 0} accent />
         <Kpi label="Senas cobradas" value={`ARS ${Math.round(k.senas_cobradas ?? 0).toLocaleString('es-AR')}`} />
         <Kpi label="Conversaciones (total)" value={k.conversations_total ?? 0} />
         <Kpi label="Resuelto sin humano" value={`${k.resolution_rate_pct ?? 0}%`} />
-        <Kpi label="Examenes proximos" value={k.upcoming_exams ?? 0} />
+        <Kpi label="Fechas guardadas proximas" value={k.upcoming_exams ?? 0} />
         <Kpi label="Latencia prom. (ms)" value={k.avg_latency_ms ?? 0} />
       </div>
 
@@ -48,7 +48,7 @@ export default async function Dashboard() {
           </div>
         </Panel>
 
-        <Panel title="Paquetes mas consultados">
+        <Panel title="Productos mas pedidos">
           <div className="space-y-3">
             {(metrics.top_packages || []).map(([paquete, count]: any) => {
               const max = Math.max(...(metrics.top_packages || []).map((x: any) => x[1]), 1);

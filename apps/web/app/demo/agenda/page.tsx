@@ -2,24 +2,24 @@ import { api } from '@/lib/api';
 
 export const dynamic = 'force-dynamic';
 
-export default async function Agenda() {
+export default async function Entregas() {
   let data: any = { lessons: [] };
   try { data = await api('/admin-api/lessons'); } catch {}
   const lessons = data.lessons || [];
 
   return (
     <div>
-      <h1 className="text-3xl font-black text-white mb-6">Agenda de clases</h1>
+      <h1 className="text-3xl font-black text-white mb-6">Entregas programadas</h1>
       <div className="bg-brand-800 rounded-2xl border border-brand-600 overflow-hidden">
         <table className="w-full text-sm">
           <thead className="bg-brand-900 text-brand-300">
             <tr>
-              <th className="text-left px-4 py-3 uppercase text-xs">Alumno</th>
-              <th className="text-left px-4 py-3 uppercase text-xs">Instructor</th>
+              <th className="text-left px-4 py-3 uppercase text-xs">Destinatario</th>
+              <th className="text-left px-4 py-3 uppercase text-xs">Mensajero</th>
               <th className="text-left px-4 py-3 uppercase text-xs">Fecha</th>
-              <th className="text-left px-4 py-3 uppercase text-xs">Vehiculo</th>
+              <th className="text-left px-4 py-3 uppercase text-xs">Producto</th>
               <th className="text-left px-4 py-3 uppercase text-xs">Zona</th>
-              <th className="text-left px-4 py-3 uppercase text-xs">Duracion</th>
+              <th className="text-left px-4 py-3 uppercase text-xs">Ventana</th>
               <th className="text-left px-4 py-3 uppercase text-xs">Estado</th>
             </tr>
           </thead>
@@ -48,12 +48,12 @@ export default async function Agenda() {
               </tr>
             ))}
             {!lessons.length && (
-              <tr><td colSpan={7} className="px-4 py-8 text-brand-400 text-center">Sin clases proximas confirmadas.</td></tr>
+              <tr><td colSpan={7} className="px-4 py-8 text-brand-400 text-center">Sin entregas proximas confirmadas.</td></tr>
             )}
           </tbody>
         </table>
       </div>
-      <p className="text-xs text-brand-500 mt-3">Solo se muestran clases confirmadas. En V2 se sincroniza con Google Calendar de cada instructor.</p>
+      <p className="text-xs text-brand-500 mt-3">Se muestran entregas confirmadas. En V2 se asigna mensajero auto por zona y se integra con Google Maps.</p>
     </div>
   );
 }

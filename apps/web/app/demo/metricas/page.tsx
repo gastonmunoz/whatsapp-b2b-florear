@@ -11,7 +11,7 @@ export default async function Metricas() {
   const maxIntent = Math.max(...intents.map((x: any) => x[1]), 1);
   const maxPkg = Math.max(...packages.map((x: any) => x[1]), 1);
   const days = ['Lun', 'Mar', 'Mie', 'Jue', 'Vie', 'Sab', 'Hoy'];
-  const series = [12, 18, 15, 24, 28, 9, k.conversations_total || 5];
+  const series = [22, 31, 28, 45, 62, 19, k.conversations_total || 5];
   const maxSeries = Math.max(...series);
 
   return (
@@ -32,7 +32,7 @@ export default async function Metricas() {
         </div>
 
         <div className="bg-brand-800 p-6 rounded-2xl border border-brand-600">
-          <h2 className="font-black text-white mb-4 uppercase text-sm tracking-wide">Top paquetes consultados</h2>
+          <h2 className="font-black text-white mb-4 uppercase text-sm tracking-wide">Top productos consultados</h2>
           <div className="space-y-3">
             {packages.map(([paquete, count]: any) => (
               <div key={paquete}>
@@ -80,13 +80,13 @@ export default async function Metricas() {
         <div className="bg-brand-900 p-6 rounded-2xl text-accent-400 border border-brand-700 md:col-span-2">
           <h2 className="font-black mb-2 uppercase text-sm tracking-wide">Que mejoraria con DB real</h2>
           <ul className="text-sm text-brand-300 space-y-1 list-disc list-inside">
-            <li>Persistencia historica de paquetes, clases y progreso del alumno</li>
-            <li>Multi-tenant (varias escuelas en el mismo deploy)</li>
+            <li>Persistencia historica de pedidos y comportamiento del cliente</li>
+            <li>Multi-tenant (varias florerias en el mismo deploy)</li>
             <li>Cobro automatico de sena via MercadoPago con confirmacion webhook</li>
-            <li>Integracion con Google Calendar de cada instructor</li>
-            <li>Recordatorio automatico de clase 24hs y 2hs antes</li>
-            <li>Vision real para validar DNI / comprobantes de pago / turno municipal</li>
-            <li>Recordatorio examen practico 3 dias antes + upsell &quot;Acompanamiento&quot;</li>
+            <li>Asignacion automatica de mensajero por zona y carga horaria</li>
+            <li>Recordatorios de fechas recurrentes (cumples, aniversarios, dia madre) anuales</li>
+            <li>Vision real para validar comprobantes MP y fotos de referencia del cliente</li>
+            <li>Tracking en vivo de entrega con Google Maps y notificacion al cliente</li>
           </ul>
         </div>
       </div>

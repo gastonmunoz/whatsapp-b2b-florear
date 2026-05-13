@@ -6,52 +6,52 @@ jest.mock('../src/llm/client', () => ({
   analyzeReference: jest.fn().mockResolvedValue({ documentGuess: 'comprobante_pago', notes: 'mock' }),
 }));
 
-describe('ManejAR API', () => {
+describe('FloreAR API', () => {
   const app = createApp();
 
-  it('GET / returns ok health with ManejAR data', async () => {
+  it('GET / returns ok health with FloreAR data', async () => {
     const r = await request(app).get('/');
     expect(r.status).toBe(200);
     expect(r.body.ok).toBe(true);
-    expect(r.body.product).toBe('ManejAR');
-    expect(r.body.demo_business).toContain('Via Libre');
+    expect(r.body.product).toBe('FloreAR');
+    expect(r.body.demo_business).toContain('Camelia');
   });
 
-  it('POST /api/test returns bot response for quote_request', async () => {
+  it('POST /api/test returns bot response for product_quote', async () => {
     const r = await request(app).post('/api/test').send({
-      phone: '+5491150000000', message: 'cuanto sale el paquete de 10 clases',
+      phone: '+5491150000000', message: 'cuanto sale un ramo de peonias',
     });
     expect(r.status).toBe(200);
     expect(r.body.bot_response).toBeTruthy();
-    expect(r.body.intent_detected).toBe('quote_request');
+    expect(r.body.intent_detected).toBe('product_quote');
     expect(r.body.quote).not.toBeNull();
   });
 
-  it('POST /api/test detects book_lesson intent', async () => {
+  it('POST /api/test detects place_order intent', async () => {
     const r = await request(app).post('/api/test').send({
-      phone: '+5491150001111', message: 'quiero agendar mi primera clase para el martes',
+      phone: '+5491150001111', message: 'quiero mandarle un ramo a mi novia manana',
     });
     expect(r.status).toBe(200);
-    expect(r.body.intent_detected).toBe('book_lesson');
+    expect(r.body.intent_detected).toBe('place_order');
   });
 
-  it('POST /api/test detects exam_info intent', async () => {
+  it('POST /api/test detects upcoming_dates intent', async () => {
     const r = await request(app).post('/api/test').send({
-      phone: '+5491150002222', message: 'cuando rindo el examen practico de licencia',
+      phone: '+5491150002222', message: 'que fechas tengo guardadas?',
     });
-    expect(r.body.intent_detected).toBe('exam_info');
+    expect(r.body.intent_detected).toBe('upcoming_dates');
   });
 
-  it('POST /api/test detects check_progress intent', async () => {
+  it('POST /api/test detects check_order intent', async () => {
     const r = await request(app).post('/api/test').send({
-      phone: '+5491150003333', message: 'cuantas clases me quedan?',
+      phone: '+5491150003333', message: 'ya salio mi pedido?',
     });
-    expect(r.body.intent_detected).toBe('check_progress');
+    expect(r.body.intent_detected).toBe('check_order');
   });
 
   it('POST /api/test detects human_handoff and escalates', async () => {
     const r = await request(app).post('/api/test').send({
-      phone: '+5491150009999', message: 'tengo una queja, quiero hablar con la directora',
+      phone: '+5491150009999', message: 'tengo una queja, las flores llegaron marchitas',
     });
     expect(r.body.intent_detected).toBe('human_handoff');
     expect(r.body.escalated).toBe(true);
@@ -72,38 +72,31 @@ describe('ManejAR API', () => {
     process.env.KAPSO_WEBHOOK_SECRET = origSecret;
   });
 
-  it('GET /admin-api/metrics returns kpis with school fields', async () => {
+  it('GET /admin-api/metrics returns kpis', async () => {
     const r = await request(app).get('/admin-api/metrics');
     expect(r.status).toBe(200);
     expect(r.body.kpis).toBeDefined();
     expect(typeof r.body.kpis.conversations_total).toBe('number');
     expect(typeof r.body.kpis.lessons_booked).toBe('number');
-    expect(typeof r.body.kpis.students_total).toBe('number');
   });
 
-  it('GET /admin-api/lessons returns upcoming lessons', async () => {
+  it('GET /admin-api/lessons returns upcoming deliveries', async () => {
     const r = await request(app).get('/admin-api/lessons');
     expect(r.body.ok).toBe(true);
     expect(Array.isArray(r.body.lessons)).toBe(true);
   });
 
-  it('GET /admin-api/students returns students list', async () => {
+  it('GET /admin-api/students returns clients list', async () => {
     const r = await request(app).get('/admin-api/students');
     expect(r.body.ok).toBe(true);
     expect(Array.isArray(r.body.students)).toBe(true);
     expect(r.body.students.length).toBeGreaterThan(0);
   });
 
-  it('GET /admin-api/exams returns exam slots', async () => {
-    const r = await request(app).get('/admin-api/exams');
-    expect(r.body.ok).toBe(true);
-    expect(Array.isArray(r.body.exams)).toBe(true);
-  });
-
-  it('GET /admin-api/config returns tenant with instructores', async () => {
+  it('GET /admin-api/config returns tenant with productos', async () => {
     const r = await request(app).get('/admin-api/config');
-    expect(r.body.tenant.nombre).toContain('Via Libre');
-    expect(Array.isArray(r.body.tenant.instructores)).toBe(true);
-    expect(r.body.tenant.instructores.length).toBeGreaterThan(0);
+    expect(r.body.tenant.nombre).toContain('Camelia');
+    expect(Array.isArray(r.body.tenant.productos)).toBe(true);
+    expect(r.body.tenant.productos.length).toBeGreaterThan(0);
   });
 });

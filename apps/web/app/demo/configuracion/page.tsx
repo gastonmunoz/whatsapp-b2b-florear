@@ -2,7 +2,7 @@ import { api } from '@/lib/api';
 
 export const dynamic = 'force-dynamic';
 
-export default async function Configuracion() {
+export default async function Catalogo() {
   let data: any = { tenant: null };
   try { data = await api('/admin-api/config'); } catch {}
   const t = data.tenant;
@@ -10,40 +10,40 @@ export default async function Configuracion() {
 
   return (
     <div>
-      <h1 className="text-3xl font-black text-white mb-2">Configuracion</h1>
+      <h1 className="text-3xl font-black text-white mb-2">Catalogo y configuracion</h1>
       <p className="text-sm text-brand-400 mb-8">Solo lectura en MVP. En version vendible: editable y persistido en Supabase.</p>
 
       <div className="grid md:grid-cols-2 gap-6 mb-6">
-        <Section title="La escuela">
+        <Section title="La floreria">
           <Field k="Nombre" v={t.nombre} />
           <Field k="Zona" v={t.zona} />
           <Field k="Direccion" v={t.direccion} />
           <Field k="Telefono" v={t.telefono} />
           <Field k="Horarios" v={t.horarios} />
-          <Field k="Centro licencias" v={t.ciudadLicencia} />
-          <Field k="Zonas que cubrimos" v={(t.zonasCubiertas || []).join(', ')} />
+          <Field k="Zonas que enviamos" v={(t.zonasCubiertas || []).join(', ')} />
+          <Field k="Costo de envio" v={t.costoEnvio} />
           <Field k="Formas de pago" v={t.formasDePago} />
           <Field k="Politica de senas" v={t.politicaSenya} />
         </Section>
 
-        <Section title="Instructores">
-          {(t.instructores || []).map((m: any) => (
+        <Section title="Equipo">
+          {(t.empleados || []).map((m: any) => (
             <div key={m.id} className="py-2 border-b border-brand-700 last:border-0">
               <div className="font-bold text-white">{m.nombre}</div>
-              <div className="text-xs text-brand-400 mt-0.5">{(m.vehiculos || []).join(', ')}</div>
-              <div className="text-[11px] text-brand-500">Zonas: {(m.zonas || []).join(', ')}</div>
+              <div className="text-xs text-brand-400 mt-0.5">{m.rol}</div>
+              {m.zonas && <div className="text-[11px] text-brand-500">Zonas: {(m.zonas || []).join(', ')}</div>}
             </div>
           ))}
         </Section>
 
-        <Section title="Paquetes y precios">
+        <Section title="Catalogo y precios">
           <table className="w-full text-sm">
             <tbody>
-              {(t.paquetes || []).map((p: any) => (
+              {(t.productos || []).map((p: any) => (
                 <tr key={p.id} className="border-b border-brand-700 last:border-0">
                   <td className="py-2 pr-3 text-brand-200">
                     <div className="font-semibold">{p.nombre}</div>
-                    <div className="text-xs text-brand-400">{p.cantidadClases} clase{p.cantidadClases > 1 ? 's' : ''} de {p.duracionClaseMin}min · {p.vehiculo}</div>
+                    <div className="text-xs text-brand-400">{p.tipo} · {p.descripcion}</div>
                   </td>
                   <td className="py-2 text-white font-black text-right whitespace-nowrap">
                     ARS {p.precio.toLocaleString('es-AR')}

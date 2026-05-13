@@ -5,24 +5,24 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // MecanicAR: azul mecanico oscuro + naranja taller
+        // FloreAR: borgona oscuro + rose dorado
         brand: {
-          50: '#f4f7fb',
-          100: '#e7eef5',
-          200: '#c4d3e1',
-          300: '#92a8bd',
-          400: '#5a7790',
-          500: '#36506a',
-          600: '#1f3548',
-          700: '#152433',
-          800: '#0d1822',
-          900: '#080f17',
+          50: '#fbf5f5',
+          100: '#f5e6e8',
+          200: '#e8c7cc',
+          300: '#d39ba4',
+          400: '#b06b78',
+          500: '#854253',
+          600: '#5e2d3a',
+          700: '#3f1f29',
+          800: '#28141b',
+          900: '#170a0f',
         },
         accent: {
-          400: '#ffb648',
-          500: '#ff8f1c',
-          600: '#e87000',
-          700: '#a85300',
+          400: '#f6c1a6',
+          500: '#ef9b78',
+          600: '#e07a52',
+          700: '#b85b39',
         },
         danger: {
           400: '#f87171',
@@ -32,7 +32,7 @@ const config: Config = {
       },
       fontFamily: {
         sans: ['ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
-        display: ['Impact', 'Bebas Neue', 'Oswald', 'system-ui', 'sans-serif'],
+        display: ['"Playfair Display"', 'Georgia', 'serif'],
       },
     },
   },

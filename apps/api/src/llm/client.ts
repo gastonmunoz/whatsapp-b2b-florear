@@ -12,15 +12,15 @@ export interface LlmContext {
 }
 
 export interface VisionResult {
-  documentGuess: 'dni' | 'comprobante_pago' | 'turno_municipalidad' | 'otro';
+  documentGuess: 'comprobante_pago' | 'foto_referencia' | 'otro';
   notes: string;
 }
 
-// TODO V2: real vision call (DNI para inscripcion, comprobante pago, turno municipal escaneado)
+// TODO V2: vision real para comprobante MP o foto de referencia de cliente
 export async function analyzeReference(_imageUrl: string): Promise<VisionResult> {
   return {
     documentGuess: 'comprobante_pago',
-    notes: 'comprobante MP detectado, monto estimado coincide con paquete estandar',
+    notes: 'comprobante MP detectado, monto coincide con sena del pedido',
   };
 }
 
@@ -49,25 +49,25 @@ export async function generateBotReply(ctx: LlmContext): Promise<string> {
 
 function mockReply(ctx: LlmContext): string {
   switch (ctx.intent) {
-    case 'quote_request':
-      return 'Hola! Te paso los paquetes 🚗\n• Inicial 5 clases — ARS 95.000\n• Estandar 10 clases — ARS 175.000\n• Completo 20 clases — ARS 320.000\nMoto desde ARS 78.000. Reservas con 30% por MercadoPago y arrancamos cuando quieras. ¿Cual te interesa?';
-    case 'book_lesson':
-      return 'Dale! Para anotarte necesito: nombre, edad (17+), si queres auto manual / automatico o moto, y la zona donde pasamos a buscarte. Esta semana tengo: Mar 13/05 16:00, Mie 14/05 09:00, Jue 15/05 18:00. ✅';
+    case 'product_quote':
+      return 'Hola! Te paso lo mas pedido 💐\n• Ramo Clasico 12 Rosas — ARS 28.000\n• Ramo Estacion Mix — ARS 22.000\n• Bouquet Peonias — ARS 48.000\n• Arreglo Florero Vidrio — ARS 38.000\n• Caja Rosas + Bombones — ARS 35.000\nReservas con 50% por MercadoPago. ¿Cual te tira?';
+    case 'place_order':
+      return 'Dale! Para tomarte el pedido necesito: producto, para quien, direccion de entrega, fecha/horario y mensaje para la tarjeta si lleva regalo. Si confirmas antes de 14hs entregamos hoy mismo 🌹';
     case 'reschedule':
-      return 'Sin drama, te muevo la clase. ¿Que dia tenes ahora y para cuando la queres? El credito se transfiere si avisas con mas de 12hs.';
+      return 'Sin drama, movemos la entrega. Decime nueva fecha y horario. Si cambias con menos de 4hs no podemos garantizar la frescura del ramo original.';
     case 'cancel':
-      return 'Listo, cancelo la clase. Si avisas con menos de 12hs el credito se pierde (politica del cole). Si queres reprogramar te busco otro horario.';
-    case 'check_progress':
-      return 'Te paso tu avance 📅\nPaquete: Estandar 10 clases (auto manual)\nTomadas: 4 / 10\nQuedan: 6 clases\nUltima clase: lunes 11/05 con Caro. ¿Cuando queres la proxima?';
-    case 'exam_info':
-      return 'El examen practico lo toma la Municipalidad en Av. Vergara 1530, Moron. Te recomiendo el paquete "Acompanamiento dia del examen" (ARS 45.000): el instructor te lleva al centro y haces el practico con el auto del cole. ¿Te lo agendo?';
+      return 'Listo, cancelo el pedido. Si avisas con menos de 4hs perdes la sena (politica del local). Si queres reprogramar mantenemos el credito.';
+    case 'check_order':
+      return 'Te chequeo el pedido 📦 Ramo Clasico 12 Rosas: sale en 15 min con Diego para Recoleta. Estimado 18:30. Te aviso cuando llegue.';
+    case 'upcoming_dates':
+      return 'Estas son tus fechas guardadas 🌷\n• Cumple mama: 22/05 (en 9 dias) → sugerencia: Arreglo Florero Vidrio\n• Aniversario novia: 10/06 (en 28 dias) → sugerencia: Bouquet Peonias\n¿Te preparo el primero?';
     case 'payment_info':
-      return 'Aceptamos transferencia, MercadoPago, efectivo o tarjeta (debito/credito en 3 cuotas sin interes). Te paso el link de MP cuando elijas paquete y te confirmo el horario apenas veamos el comprobante ✅';
-    case 'school_info':
-      return 'Escuela Via Libre 🚗 Av. Rivadavia 16320, Moron. Lun-Sab 7 a 21hs. Pasamos a buscar por Moron, Castelar, Haedo, Ramos, Ituzaingo, El Palomar y Villa Sarmiento. ¿Te paso paquetes o agendamos primera clase?';
+      return 'Aceptamos transferencia, MercadoPago, efectivo contra entrega y tarjeta (3 cuotas sin interes). Te paso link MP por la sena (50%) y confirmamos entrega apenas veamos comprobante ✨';
+    case 'shop_info':
+      return 'Floreria La Camelia 🌹 Honduras 5402, Palermo Soho. Lun-Sab 9-20hs, Dom 10-14hs. Enviamos a Palermo, Recoleta, Belgrano, Villa Crespo, Caballito, Nunez, Colegiales, Vte Lopez, Olivos, La Lucila. ¿Catalogo o tomamos pedido?';
     case 'human_handoff':
-      return 'Dale, le aviso a la directora. Te contesta en el dia por aca. Mientras tanto si podes contame brevemente que necesitas asi llega con contexto.';
+      return 'Te paso con Carla (la duena) ahora. Te contesta por aca en minutos. Mientras tanto si podes contame que paso asi llega con contexto.';
     default:
-      return 'Hola! Soy el asistente de Escuela Via Libre, Moron. Puedo pasarte paquetes, agendar tu primera clase, contarte sobre el examen practico o decirte cuantas clases te quedan. ¿En que te ayudo?';
+      return 'Hola! Soy el asistente de Floreria La Camelia, Palermo. Puedo pasarte catalogo, tomarte pedido, decirte donde esta tu envio o guardarte una fecha importante. ¿En que te ayudo?';
   }
 }

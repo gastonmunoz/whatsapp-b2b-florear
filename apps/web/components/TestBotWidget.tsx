@@ -4,11 +4,11 @@ import { useState } from 'react';
 type Msg = { role: 'user' | 'bot'; text: string };
 
 const SUGGESTED = [
-  'Hola, cuanto sale el paquete de 10 clases?',
-  'Quiero agendar primera clase, vivo en Haedo',
-  'Cuantas clases me quedan?',
-  'Cuando es el examen practico?',
-  'Hacen clases de moto?',
+  'Hola, cuanto sale un ramo de peonias?',
+  'Quiero mandarle un arreglo a mi novia manana en Palermo',
+  'Ya salio mi pedido?',
+  'Que fechas tengo guardadas?',
+  'Necesito una corona funebre para velatorio en Palermo',
 ];
 
 export default function TestBotWidget() {
@@ -51,7 +51,7 @@ export default function TestBotWidget() {
           <div className="p-4 bg-brand-900 text-white rounded-t-xl flex items-center justify-between border-b border-brand-700">
             <div>
               <div className="font-bold text-sm">Probar como cliente</div>
-              <div className="text-[11px] text-brand-400">Escuela Via Libre · WhatsApp</div>
+              <div className="text-[11px] text-brand-400">Floreria La Camelia · WhatsApp</div>
             </div>
             <button onClick={() => setOpen(false)} className="text-brand-400 hover:text-white text-lg leading-none">✕</button>
           </div>
